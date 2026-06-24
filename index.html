@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPSC eFiling 対応ガイド（米国向けアパレル）</title>
+<style>
+  :root{
+    --ink:#222936; --muted:#697282; --line:#e7eaf0; --bg:#f5f7fb; --card:#fff;
+    --navy:#2a4684;
+    --teal:#0e9173; --teal-bg:#e7f6f0;
+    --coral:#d2532f; --coral-bg:#fce9e2;
+    --amber:#b07d12; --amber-bg:#fbf2db;
+    --blue:#2f6fb0; --blue-bg:#e9f2fc;
+    --red:#c0392b; --red-bg:#fdeceb;
+    --r:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85; font-size:15.5px;}
+  .wrap{max-width:880px; margin:0 auto; padding:26px 18px 56px;}
+  a{color:var(--blue); text-decoration:underline; word-break:break-word;}
+  header{background:var(--navy); color:#fff; border-radius:var(--r); padding:24px 26px; margin-bottom:20px;}
+  header h1{margin:0; font-size:23px; font-weight:700;}
+  header p{margin:6px 0 16px; font-size:14px; opacity:.9;}
+  .pills{display:flex; gap:9px; flex-wrap:wrap;}
+  .pill{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    border-radius:9px; padding:7px 13px; font-size:13px;}
+  .pill b{font-size:15px;}
+  .tldr{display:grid; grid-template-columns:1fr 1fr 1fr; gap:13px; margin-bottom:22px;}
+  .big{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px;}
+  .big .em{font-size:30px; line-height:1; display:block; margin-bottom:8px;}
+  .big h3{margin:0 0 5px; font-size:16px;}
+  .big p{margin:0; font-size:13.5px; color:var(--muted);}
+  section{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 24px; margin-bottom:18px;}
+  section>h2{margin:0 0 14px; font-size:19px; display:flex; align-items:center; gap:9px;}
+  section>h2 .em{font-size:22px;}
+  p{margin:9px 0;} .lead{font-size:15px;}
+  .muted{color:var(--muted);}
+  h3{font-size:15.5px; margin:18px 0 8px;}
+  .iflow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0 4px;}
+  .istep{flex:1 1 200px; border-radius:13px; padding:15px 16px; text-align:center; border:1px solid var(--line);}
+  .istep.me{background:var(--coral-bg); border-color:#f0cabd;}
+  .istep.ge{background:var(--blue-bg); border-color:#cce0f6;}
+  .istep.cus{background:var(--bg);}
+  .istep b{font-size:15px;} .istep span{display:block; font-size:12.5px; color:var(--muted); margin-top:4px;}
+  .iar{flex:0 0 30px; text-align:center; color:var(--muted); font-size:22px; font-weight:700;}
+  .iar small{display:block; font-size:10.5px; font-weight:400; line-height:1.3;}
+  .rolebox{background:var(--teal-bg); border:1px solid #c4e7d8; border-radius:12px; padding:14px 16px; margin-top:14px;}
+  .rolebox b{color:var(--teal);}
+  .warn{background:var(--amber-bg); border:1px solid #ebd8a4; border-radius:12px; padding:14px 16px; margin-top:12px;}
+  .warn b{color:var(--amber);}
+  .info2{background:var(--blue-bg); border:1px solid #cce0f6; border-radius:12px; padding:14px 16px; margin-top:12px; font-size:14.5px;}
+  .info2 b{color:var(--blue);}
+  .chk{display:inline-block; background:var(--amber-bg); color:var(--amber); border:1px solid #ebd8a4;
+    border-radius:6px; padding:1px 8px; font-size:12px; font-weight:700; margin-right:6px;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px;}
+  .panel{border:1px solid var(--line); border-radius:13px; padding:15px 17px;}
+  .panel h4{margin:0 0 9px; font-size:15px;}
+  .panel.keep h4{color:var(--teal);} .panel.add h4{color:var(--coral);}
+  .panel ul{margin:0; padding-left:18px;} .panel li{margin:6px 0; font-size:14px;}
+  .panel.pen h4{color:var(--red);} .panel.pen .amt{font-size:19px; font-weight:700; color:var(--red);}
+  .rules{display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:6px 0 2px;}
+  .rule{background:var(--teal-bg); border:1px solid #c4e7d8; border-radius:13px; padding:16px;}
+  .rule .no{font-weight:700; color:var(--teal); font-size:14px;}
+  .rule h4{margin:5px 0 4px; font-size:16px;}
+  .rule p{margin:0; font-size:13.5px; color:#3b6e5d;}
+  .exgrid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
+  .exbox{border-radius:13px; padding:15px 17px;}
+  .exbox.ok{background:var(--teal-bg); border:1px solid #c4e7d8;}
+  .exbox.ng{background:var(--coral-bg); border:1px solid #f0cabd;}
+  .exbox h4{margin:0 0 8px; font-size:15px;}
+  .exbox.ok h4{color:var(--teal);} .exbox.ng h4{color:var(--coral);}
+  .exbox ul{margin:0; padding-left:6px; list-style:none;}
+  .exbox li{margin:6px 0; font-size:14px;}
+  .exbox li::before{margin-right:7px;}
+  .exbox.ok li::before{content:"✅";} .exbox.ng li::before{content:"❌";}
+  .steps{list-style:none; counter-reset:s; padding:0; margin:6px 0;}
+  .steps li{counter-increment:s; position:relative; padding:11px 14px 11px 44px; margin:8px 0;
+    background:var(--bg); border:1px solid var(--line); border-radius:11px; font-size:14.5px;}
+  .steps li::before{content:counter(s); position:absolute; left:11px; top:10px; width:24px; height:24px;
+    background:var(--navy); color:#fff; border-radius:7px; display:grid; place-items:center; font-weight:700; font-size:13px;}
+  .steps li.go{border-color:var(--coral); background:var(--coral-bg);}
+  .steps.cset li::before{background:var(--red);}
+  .steps.cset li{background:var(--red-bg); border-color:#f3cdc8;}
+  .ask{background:var(--blue-bg); border:1px solid #cce0f6; border-radius:12px; padding:13px 16px; margin-top:12px; font-size:14px;}
+  .ask b{color:var(--blue);}
+  .assume{background:#fbf9f3; border:1px dashed #d4c089; border-radius:var(--r); padding:16px 20px; margin-bottom:18px;}
+  .assume h3{margin:0 0 9px; font-size:16px; color:var(--amber);}
+  .assume ul{margin:0; padding-left:19px;} .assume li{margin:6px 0; font-size:14px;}
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top;}
+  th{background:#eef1f7; font-weight:600;}
+  .src td:first-child{width:42%; font-weight:500;}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:22px;}
+  @media (max-width:680px){ .tldr,.two,.rules,.exgrid{grid-template-columns:1fr;} .iar{flex-basis:100%; transform:rotate(90deg); margin:2px 0;} }
+  @media print{ body{background:#fff;} section,header,.big,.assume{break-inside:avoid;} a{color:var(--blue);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>CPSC eFiling 対応ガイド（米国向けアパレル）</h1>
+    <p>米国向けにアパレルを販売する事業者のための、CPSC eFiling（適合証明の電子申告）対応の要点まとめ。一般的な解説資料です。</p>
+    <div class="pills">
+      <span class="pill">施行 <b>2026/7/8</b></span>
+      <span class="pill">保税倉庫(FTZ)経由は <b>2027/1/8</b></span>
+    </div>
+  </header>
+
+  <div class="tldr">
+    <div class="big"><span class="em">👕</span><h3>衣類は「対象」</h3><p>布製の衣類は基本的に対象（帽子・手袋・靴・芯地は原則そと）。</p></div>
+    <div class="big"><span class="em">✅</span><h3>検査は最小限</h3><p>大人衣類は第三者検査が原則不要、多くの生地は試験免除。※子供服はCPC＝第三者試験が必要。</p></div>
+    <div class="big"><span class="em">🤝</span><h3>申告は事業者が代行</h3><p>Global-e等の越境事業者を使う場合、米国側の申告は事業者が代行。出品者は「正しい情報を渡す」役割。</p></div>
+  </div>
+
+  <section>
+    <h2><span class="em">🤝</span>誰が何をする？（越境事業者の買取・再販モデルの場合）</h2>
+    <div class="iflow">
+      <div class="istep me"><b>出品者（マーチャント）</b><span>商品＋正しい情報を渡す</span></div>
+      <div class="iar">→<small>国内で<br>販売</small></div>
+      <div class="istep ge"><b>越境事業者（例:Global-e）</b><span>米国の輸入者。<br>CPSCへ申告を代行</span></div>
+      <div class="iar">→<small>米国へ<br>輸入・配送</small></div>
+      <div class="istep cus"><b>米国のお客様</b><span>受け取る</span></div>
+    </div>
+    <div class="rolebox">
+      <span class="chk">要確認</span>出品者が国内で越境事業者に販売し、事業者が米国へ輸入する「買取・再販モデル」では、<b>米国の輸入者（＝CPSCへの申告の責任者）はその事業者になる</b>のが一般的です（出品者の役割は「正しい製品情報を渡す」こと）。ただし<b>輸入者・Certifierの最終的な指定は契約と通関の実態しだい</b>なので、利用中の事業者に必ず確認してください。
+    </div>
+    <div class="warn">
+      <b>出品者も“無関係”ではありません。</b>渡す情報が間違っていると → ①事業者への賠償（契約しだい）、②<b>製品が実際に不適合なら差押え・リコール</b>の対象、③未提出・不備は税関の検査・保留が増える。だから <b>「情報の正しさ」は出品者の責任</b>です。
+    </div>
+    <div class="info2">
+      <b>📅 開始時の運用（ソフトランディング）：</b>CPSCは「eFile未提出“だけ”を理由にCBPが通関を止めることはしない方針」と表明しています（<a href="https://www.cpsc.gov/FAQ/eFiling-Frequently-Asked-Questions-FAQ">CPSC eFiling FAQ</a>）。<b>＝施行日に一斉に止まるわけではありません。</b>ただし義務はあり、未提出はリスクスコアが悪化（＝検査・保留が増える）、<b>非適合品は移行期でも差押えの対象</b>。早めの準備が安全です。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="em">📋</span>何を渡すの？</h2>
+    <p class="lead">多くの輸入者が<b>すでに通関で出している情報の多くがそのまま使えます。</b></p>
+    <div class="two">
+      <div class="panel keep">
+        <h4>✅ 今あるものを使う</h4>
+        <ul>
+          <li><b>HSコード</b> → 対象かどうかの判定に使う</li>
+          <li><b>MID（製造者ID）</b> → 製造者の名前・住所に使う</li>
+          <li><b>素材情報</b> → 検査いる/いらないの判定に使う</li>
+        </ul>
+      </div>
+      <div class="panel add">
+        <h4>➕ 新しく足すもの（少しだけ）</h4>
+        <ul>
+          <li>どのルールに合っているか（衣類は基本 16 CFR 1610）</li>
+          <li>製造した年月</li>
+          <li>記録の問い合わせ先（担当者）</li>
+          <li><span class="muted">※検査が必要な生地だけ：検査日と検査機関</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px;">必要となる適合証明データは全部で7項目（製品ID／適合規則コード／製造年月／製造場所／試験日／試験機関／記録の連絡先）。</p>
+  </section>
+
+  <section>
+    <h2><span class="em">🔥</span>検査いる？ いらない？（16 CFR 1610 の免除）</h2>
+    <p class="lead">「その服、燃えやすすぎない？」の検査です。でも<b>燃えにくいと分かっている生地は検査いりません（＝免除）。</b>下の<b>どちらか1つでも当てはまれば免除</b>。</p>
+    <div class="rules">
+      <div class="rule"><span class="no">ルール①</span><h4>厚くて・つるつる</h4><p>毛羽立っていない平らな生地で、しっかり厚い（約88g/㎡＝2.6oz/yd²以上）。素材は何でもOK。</p></div>
+      <div class="rule"><span class="no">ルール②</span><h4>燃えにくい素材だけ</h4><p>ポリエステル・ナイロン・アクリル（モダクリル）・ウール・オレフィンの仲間だけ。厚さも表面も関係なくOK。</p></div>
+    </div>
+    <div class="warn">
+      <b>注意：「厚ければ全部OK」ではありません。</b>ルール①は <b>「厚い」＋「つるつる」の両方</b>が条件。厚くても <b>フワフワ起毛（フリース・ネル・パイル）</b> だと①はNGです。ただしその起毛が<b>燃えにくい素材だけ</b>なら②でOK。
+    </div>
+    <div class="exgrid">
+      <div class="exbox ok">
+        <h4>検査いらない（免除）の例</h4>
+        <ul>
+          <li>ふつうのTシャツ・スウェット</li>
+          <li>ジーンズ・チノパン（厚手で平らな綿）</li>
+          <li>ポリのジャケット・ナイロンのアウター</li>
+          <li>ウールのニット・セーター</li>
+          <li>厚手のポリフリース（起毛でも素材がポリ）</li>
+        </ul>
+      </div>
+      <div class="exbox ng">
+        <h4>検査が必要な例</h4>
+        <ul>
+          <li>うすい綿シャツ・綿ローン</li>
+          <li>レーヨン／シルクの薄いブラウス</li>
+          <li><b>綿</b>の起毛ネルシャツ・<b>綿</b>フリース</li>
+        </ul>
+        <p class="muted" style="margin:9px 0 0; font-size:13px;">＝「フワフワ or うすい」×「綿・レーヨン・シルク・麻」の生地だけ。</p>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px; margin-top:12px;">※混ざりもの：ポリに綿が混ざるなど“仲間以外”が入ると②は使えず、①（厚くてつるつる？）で判定します。</p>
+  </section>
+
+  <section>
+    <h2><span class="em">🚨</span>もし守れなかったら？（罰則・税関で止まった場合）</h2>
+
+    <h3>A. 税関で止まった場合の流れ</h3>
+    <p class="muted" style="margin-top:0;">根拠：<a href="https://www.law.cornell.edu/uscode/text/15/2066">15 U.S.C. §2066（輸入品）</a>／<a href="https://www.cpsc.gov/Business--Manufacturing/Import-Safety/CPSC-Detention-of-Products-at-Import-FAQ">CPSC 輸入留置FAQ</a></p>
+    <ol class="steps cset">
+      <li><b>CPSCが審査・留置を判断</b><br><span class="muted">提示から約5営業日で留置の要否を判断 → 留置する場合は約5営業日以内に「留置通知」。</span></li>
+      <li><b>是正のチャンス（条件付き）</b><br><span class="muted">適合させられる場合は、修正・是正（リコンディショニング）の機会が与えられることがある。</span></li>
+      <li><b>適合できなければ「輸入拒否」→ 廃棄 または 輸出</b><br><span class="muted">税関への再搬入（redelivery）を要求され、原則<b>廃棄</b>。申請が認められれば輸出も可能だが、<b>承認後90日以内に輸出しなければ廃棄</b>。</span></li>
+    </ol>
+    <p class="muted">輸入が拒否される主な理由は3つ：① 基準に不適合　② 必要な証明書がない　③ 証明書が虚偽。</p>
+
+    <h3>B. 罰則（主に「輸入者」に科される）</h3>
+    <div class="two">
+      <div class="panel pen">
+        <h4>民事制裁金（civil penalty）</h4>
+        <p class="amt">最大 $120,000 ／件</p>
+        <p style="margin:4px 0 0;">関連違反のまとまりで上限 <b>$17,150,000</b>。<br><span class="muted">（約1,800万円／約25.7億円。1ドル150円概算。2022年〜現行、次回調整は2026年12月）。実例：2025年 Fitbit $12.25M、Bestar $16.025M。</span></p>
+      </div>
+      <div class="panel pen">
+        <h4>刑事罰（criminal penalty）</h4>
+        <p class="amt">最大 5年の禁錮 ＋ 罰金</p>
+        <p style="margin:4px 0 0;"><b>故意かつ意図的</b>な違反が対象。<br><span class="muted"><b>取締役・役員・担当者“個人”</b>も対象になりうる（近年、実刑判決の例あり）。</span></p>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12.5px;">出典：<a href="https://www.federalregister.gov/documents/2021/12/01/2021-26082/civil-penalties-notice-of-adjusted-maximum-amounts">CPSC 民事制裁金 調整告示</a>／<a href="https://www.cpsc.gov/Business--Manufacturing/Civil-and-Criminal-Penalties">CPSC 民事・刑事罰</a>／<a href="https://www.law.cornell.edu/uscode/text/15/2070">15 U.S.C. §2070（刑事罰）</a>。<b>※移行期は「eFile未提出だけ」では通関拒否しない方針（前述）ですが、非適合品の差押えと上記の罰則の枠組みは有効です。</b></p>
+
+    <div class="warn">
+      <b>海外サプライヤー（出品者）への波及：</b>規制上の第一次責任は輸入者で、海外サプライヤーはCPSCの直接執行対象にはなりにくい。ただし → ① 輸入者が被った制裁金・費用は <b>契約の補償条項（indemnification）で求償</b>されうる、② 止められた／廃棄された商品＝<b>商品損失・売上機会損失・返送/廃棄費用・チャージバック・ブランド毀損</b>。だから「正しい情報を渡す」ことが実利益に直結します。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="em">🚀</span>やることリスト</h2>
+    <ol class="steps">
+      <li class="go"><b>素材から「検査いる/いらない」を仕分け（まずここ）</b><br><span class="muted">素材データに2つの判定列（燃えにくい素材だけ？／厚くて平ら？）を足して、全SKUを自動で振り分け。検査が要る範囲が見える。</span></li>
+      <li><b>MIDから製造者リストを作る</b>（名前・住所・連絡先）</li>
+      <li><b>足りない情報だけ仕入先に依頼</b>（製造年月・要検査品の検査結果など）</li>
+      <li><b>越境事業者（Global-e等）に確認</b>（下記）</li>
+      <li><b>一括入力ツール（Matrixify等）でまとめて入力</b></li>
+    </ol>
+    <div class="ask">
+      <b>越境事業者に聞くこと：</b>①登録の責任者（輸入者・Certifier）は事業者側か（自社アカウントは必要か）／②情報が間違っていた時の責任分担（契約の補償条項）／③情報を渡す締切とフォーマット／④費用
+    </div>
+  </section>
+
+  <div class="assume">
+    <h3>📌 この資料の注意点</h3>
+    <ul>
+      <li>輸入者（IOR）と Certifier の最終的な指定は<b>契約・通関の実態しだい</b>。利用中の越境事業者に確認を。</li>
+      <li><b>子供服（12歳以下）を扱う場合は CPC＝第三者試験が必須</b>（本ガイドは大人衣類が中心）。</li>
+      <li>対象かどうかは <b>HTSコード</b> で判定。自社商品の最終確認を。</li>
+      <li>規制の細部は変わり得るため、最終確認は CPSC 公式・利用中の事業者で。</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2><span class="em">📚</span>出典・エビデンス（一次情報リンク）</h2>
+    <p class="muted" style="margin-top:0;">本ガイドの規制事実は、以下の一次情報で照合済み（2026年6月時点）。</p>
+    <table class="src">
+      <thead><tr><th>項目</th><th>出典（クリックで開く）</th></tr></thead>
+      <tbody>
+        <tr><td>施行日・必要7項目・移行期の運用</td><td><a href="https://www.cpsc.gov/Business--Manufacturing/eFiling">CPSC eFiling</a>／<a href="https://www.cpsc.gov/FAQ/eFiling-Frequently-Asked-Questions-FAQ">eFiling FAQ</a>／<a href="https://www.federalregister.gov/documents/2025/01/08/2024-30826/certificates-of-compliance">最終規則（連邦官報）</a></td></tr>
+        <tr><td>対象HTSコード</td><td><a href="https://www.cpsc.gov/Business--Manufacturing/eFiling">CPSC「HTS List for eFiling」</a></td></tr>
+        <tr><td>免除条件（2.6oz・繊維6種・起毛）／靴の除外</td><td><a href="https://www.law.cornell.edu/cfr/text/16/1610.1">16 CFR §1610.1（Cornell LII）</a></td></tr>
+        <tr><td>GCCは第三者試験“不要”（子供服CPCのみ必須）</td><td><a href="https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/General-Use-Products-Certification-and-Testing">CPSC 一般用製品の認証と試験</a></td></tr>
+        <tr><td>税関で止まった場合の手続き</td><td><a href="https://www.law.cornell.edu/uscode/text/15/2066">15 U.S.C. §2066</a>／<a href="https://www.cpsc.gov/Business--Manufacturing/Import-Safety/CPSC-Detention-of-Products-at-Import-FAQ">CPSC 輸入留置FAQ</a></td></tr>
+        <tr><td>民事制裁金の上限額</td><td><a href="https://www.federalregister.gov/documents/2021/12/01/2021-26082/civil-penalties-notice-of-adjusted-maximum-amounts">民事制裁金 調整告示</a>／<a href="https://www.cpsc.gov/Business--Manufacturing/Civil-and-Criminal-Penalties">CPSC 民事・刑事罰</a></td></tr>
+        <tr><td>刑事罰（禁錮・個人責任）</td><td><a href="https://www.law.cornell.edu/uscode/text/15/2070">15 U.S.C. §2070（Cornell LII）</a></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px;">※最終確認は CPSC 公式情報・利用中の越境事業者で。</p>
+  </section>
+
+  <footer>
+    CPSC eFiling 対応ガイド（米国向けアパレル）・ 2026年6月時点 ・ 規制事実は eCFR / CPSC.gov / U.S.C. で照合済み<br>
+    一般的な解説資料です。個別の判断は CPSC 公式情報・利用中の越境事業者・専門家にご確認ください。
+  </footer>
+
+</div>
+</body>
+</html>
